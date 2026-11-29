@@ -30,7 +30,7 @@ description: Use the independent OpRun project workspace for requirement briefs,
    - 首次成图或修订后成功生成新版图时，在解释工序依赖的句中使用 Markdown 行内链接，方括号内固定写「工序图」，紧接的圆括号内填入本次 `oprun_workspace_read` 回执的实际 `web_url`，核对 `workspace_id` 和 `focused_run_id` 与正在交付的运行一致。修订后用新版地址；即使省略 `auto_open`，也照常给出具名链接。尚无工序图时，只说明当前进度。
    - 引用资料时，在引用处使用 Markdown 行内链接，方括号内写资料实际标题，紧接的圆括号内填该条检索结果的真实网址。同一段里的每篇资料分别使用自己的标题和地址。缺少可核实的标题或网页地址时，用普通文本说明依据；内部 `source_ref`（如 `redacted:…`）只作标识。正文直接输出 Markdown 链接，不用代码块包裹，也不在段尾重复列出裸网址。
 4. 用户明确要发布时，调用 `oprun_new_project_publish` 准备确认。请企业在返回的第一方网页确认准确预览，再用 `oprun_new_project_request_status` 查原回执。
-5. 用 `oprun_new_project_read` 查看已确认项目。同版的 `brief` 和 `graph` 共用成果、条款与交接标识。优先使用宿主支持的方案面板，或打开回执中的同版网页。按照服务返回的权限展示，保留范围版本和工序定位。
+5. 核对项目资料用 `oprun_new_project_read`。汇总多个项目的风险时只给汇总，指导上传时只给步骤或该工序的上传入口。用户明确要求看工序图时，用 `oprun_new_project_open_view` 打开一次目标项目，保留范围版本。用户已点击项目网页链接时，由该链接展示工序图。只有宿主无法展示面板时才给同版工序图网页链接。
 
 ## 履约
 
