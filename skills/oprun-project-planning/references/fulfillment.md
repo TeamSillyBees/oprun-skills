@@ -2,7 +2,7 @@
 
 ## 读状态与恢复
 
-企业和接单者用 `oprun_new_project_inbox` 查本人项目，再用 `oprun_new_project_read` 读取项目、范围版本和工序。视图只读。刷新与深链恢复时保留当前范围版本。使用网页回退时让用户完成登录，并核对网页显示的主体和版本。
+企业和接单者用 `oprun_new_project_inbox` 查本人项目，再用 `oprun_new_project_read` 读取项目、范围版本和工序。视图只读。刷新与深链恢复时保留当前范围版本。使用网页回退时核对所选主体和版本。已联合授权的桌面端在该连接的右侧分区打开原链接；会话失效时由宿主重新授权。
 
 先看当前连接的工具清单。只有旧版工具时，`oprun_new_project_list` 用 `next_cursor` 翻页，`oprun_new_project_deliver_validate` 用 `valid` 判断预检，阻塞项是错误码字符串。
 
@@ -37,7 +37,7 @@
 3. 工序、项目和结算各用同层级显示状态，例如 `step_status.label`、`project_status.label` 或结算的 `status_label`。宿主提供 `display_status` 或 `status` 时按对应层级引用。核对具体工序进度时，用同一工序、同版详情的 `state`、`started`、`delivery_version` 和 `next_action` 交叉检查，标出缺失或不一致之处。只有显式的 `waiting_on` 或 `action_owner` 能说明当前在等谁。等待企业选定或签署时说明等待主体和本人可做的事。
 4. 动作资格取当前工序回执的显式可用动作（若有 `available_actions`）。交付资格先看 `can_deliver`、`deliver_blockers` 和警告，再按正式交付流程核对本次提交。工具清单只说明当前连接有哪些工具。说明时间时分别给出排期窗口、预估工时、实际开工时间。已知时间统一标注北京时间（UTC+08:00）。实际时间取对应事件，预估时长和状态字段只作各自用途。
 5. 回答前复核币种和分转元、项目去重口径、已读取范围和失败事实。列表用 `next_project` 续传 `after_project`，全部读完才汇总全量。`fixed_work` 的 `view=assigned` 表示已选定本人，查询进行中的数量时还需按工序显示状态筛选。若本轮仅查询，在回复里注明只读。
-6. 给出第一方记录链接时标注是否需要登录、是否已打开核对。收到页面正文或宿主成功渲染回执后，才能报告已打开。仅返回 `view_url`、`chat_url` 或附件链接时，注明入口未验证。回执的 `web_access` 给出链接所在站点、登录入口和说明，`environment` 为 `integration` 时是联调站点，要用联调账号登录。卡片失败时如实给出回执诊断和实际返回的同项目回退链接。
+6. 给出第一方记录链接时标注是否需要登录、是否已打开核对。收到页面正文或宿主成功渲染回执后，才能报告已打开。仅返回 `view_url`、`chat_url` 或附件链接时，注明入口未验证。按回执的 `web_access.origin`、`note` 和原 URL 打开页面。联调和正式账号可在各自的桌面分区共用 v2 域名，`environment` 标记实际数据环境。站点需要登录的页面可通过有效的 `web:business` 会话直接进入。卡片失败时如实给出回执诊断和实际返回的同项目回退链接。
 
 ## 阶段成果的两个入口
 
