@@ -7,7 +7,11 @@ description: Use the independent OpRun project workspace for requirement briefs,
 
 发单助手与接单助手共用同一个 `oprun-new` MCP 配置。用户通过宿主 OAuth 登录并选择本人主体。调用业务工具前先查当前连接的工具清单（宿主的 `list_mcp_tools` 或 MCP `tools/list`），按实际名称和输入契约调用。用清单中发现的 `oprun_new_account_context` 核对主体及授权工具索引。一个连接只代表一个主体，所有工具的 subject_id 都可省略。首次生成方案可直接创建工作区。需求、报价、交付和验收由这个连接对应的新工作台办理。
 
-## 工作台需求说明书送审
+## 工作台定稿与拆解
+
+当前企业发单工作台的十章定稿走普通生成。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。needs_input 时查看 plan.questions，修订整版并重新定稿。只定稿时保留工作区回执。
+
+## 用户另行要求送审的旧流程
 
 工作台提供已生成的版本化说明书时，保留全部章节和原文。按用户确认的送审意图调用 `oprun_workspace_submit_review`。首次 V1.0 传 `revision: 1`、项目名 `title`、完整 `body` 和本次 `request_key`。独立 MCP 默认使用当前 OAuth 主体。保留送审回执中的 `workspace_id`、`revision`、`run_id` 和请求键。回执丢失时以原参数和原键重试。
 
