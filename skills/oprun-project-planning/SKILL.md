@@ -9,7 +9,11 @@ description: Use the independent OpRun project workspace for requirement briefs,
 
 ## 工作台定稿与拆解
 
-当前企业发单工作台的十章定稿走普通生成。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。needs_input 时查看 plan.questions，修订整版并重新定稿。只定稿时保留工作区回执。
+当前企业发单工作台的十章定稿走普通生成。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。只定稿时保留工作区回执。
+
+needs_input 时，一次列出全部 plan.questions，按各题的 default_assumption_id 从 plan.assumptions 取出默认假设一并展示。企业作答的写入答复，企业明确跳过的写入该题默认假设，默认假设没有具体做法或企业未表态的保持待确认。更新完整说明书并待企业确认新版，宿主登记后再拆解。同一版重复生成只会取回原结果。
+
+拆解成功后，单独列出 plan.assumptions 中以「没有向企业确认」开头的内容，请企业核对，需要改动时按修订办理。
 
 ## 用户另行要求送审的旧流程
 
