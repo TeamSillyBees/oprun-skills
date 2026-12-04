@@ -1,12 +1,12 @@
 # 客户端工序拆解工作规则
 
-从企业确认的说明书出发，交出一组可派工、可交接、可验收的任务。客户端负责拆解、估算工时和建议组包。服务端收件后，按回执的 `workflow_version` 和 `web_url` 引导企业办理下一步，见下文「预检、确认与回执」。
+从企业确认的说明书出发，交出一组可派工、可交接、可验收的任务。客户端负责拆解、估算工时和建议组包。服务端收件后，按回执的 `workflow_version` 提供对应的业务动作，见下文「预检、确认与回执」。
 
 ## 取同一版定稿
 
-使用企业已授权的独立 MCP 连接，在工具清单核对下文的 context、validate 和 submit 三个工具。复用本地模式工作区；确需建档时，调用 `oprun_workspace_create`，提交项目名 `title`、完整 `body`、建档用 `request_key` 和 `decomposition_mode: "local"`。整版确认事件由发单工作台登记。
+使用企业已授权的独立 MCP 连接，在工具清单核对下文的 context、validate 和 submit 三个工具。发单助手在展示前用 oprun_workspace_prepare_specification 固化完整原文、第九章索引和版号，使用 specification_url 展示。原预览点击整版定稿后只读 specification_status；聊天确认整版且用户亲自提供本版八位码时调用 confirm_specification（完整工具名均加 oprun_workspace_）。只在 confirmed 回执匹配该稿后继续。已由可信宿主登记的旧本地定稿可直接读取。
 
-调用 `oprun_workspace_decomposition_context`，传 `workspace_id` 和 `contract_version: "oprun.local-decomposition.v2"`。记录同一次回执的版本、修订号、正文摘要、`body` 和 `business_steps`。若 `submission` 已有记录，先展示其 `stage` 和工作区页面，有 `project_id` 时一并展示。缺工具、工作区模式不符或尚未定稿时，说明实际缺哪一步。用户给了说明书但暂无连接时，仍可按下列规则出本地草案，工作区标识和回执只取真实返回值。
+调用 `oprun_workspace_decomposition_context`，传 `workspace_id` 和 `contract_version: "oprun.local-decomposition.v2"`。记录同一次回执的版本、修订号、正文摘要、`body` 和 `business_steps`。若 `submission` 已有记录，先核对原收件并恢复其阶段。A 流程按下文打开该次工序图。缺工具、工作区模式不符或尚未定稿时，说明实际缺哪一步。用户给了说明书但暂无连接时，仍可按下列规则出本地草案，工作区标识和回执只取真实返回值。
 
 ## 从定稿生成工序卡
 
@@ -36,7 +36,7 @@
 
 - 提交前用定稿逐项核对成果覆盖、原文验收、并行分支和跨包交接。随后调用 `oprun_workspace_validate_decomposition` 预检完整内容；`valid: false` 时按 `problems[]` 修正再验。有离线接入包时，可用 `node check.mjs <提交样例.json> <配对定稿.json>` 先验格式和业务约束。
 - 预检通过后向用户展示每个包交什么、谁等谁、主要估算和未确认前提。取得对这版结果的提交同意，再保存完整请求与本次唯一提交键，调用 `oprun_workspace_submit_decomposition`。请求键 8–100 位，只用 ASCII 字母、数字及 `_.:-`。紧凑 JSON-RPC 总请求上限为 128 KiB，超限时精简重复叙述再预检，整个项目一次提交。
-- `accepted: true` 表示收件成功。保存 `workspace_id`、`submission_id`、`result_hash` 和 `web_url`，有 `project_id` 时一并保存。把实际的 `web_url` 发给用户，按回执里的工作流说明下一步。
-  - `local_a_v1`（引擎 A）：企业在工作区逐项核对平台算定的承接价，确认发布后发邀。发布前，context 中的 `submission.stage` 为 `awaiting_publish`，此时没有项目编号。发布后可从 context 读取 `published` 阶段和 `project_id`。
+- `accepted: true` 表示收件成功。保存 `workspace_id`、`submission_id`、`result_hash` 和 `web_url`，有 `project_id` 时一并保存。链接由宿主保管，按实际工作流交付。
+  - `local_a_v1`（引擎 A）：用户看到「拆解已提交」和「查看工序图」。正文中「工序图」链接指向本次提交或同版 context 返回的 graph_url，明确要看图或点选时在当前助手右栏展示一次。该只读资源按 workspace_id 和 run_id=submission_id 核对成功 run 与冻结的定稿修订和摘要。缺图时保留收件状态并只重读；本地发单流程不展示工作区页、通用 web_url 或内部编号，不响应该读操作的 auto_open。核价和发布另按企业明确意图办理。发布前，context 中的 `submission.stage` 为 `awaiting_publish`，此时没有项目编号。发布后可从 context 读取 `published` 阶段和 `project_id`。
   - `engine_b_local_v1`（引擎 B）：企业在报价页选包、确认报价范围后进入人员匹配。
 - 业务拒绝时展示 `problems[]`。版本冲突时重读定稿并核对。同一工作区只收一份最终结果，幂等冲突时读取已有回执。超时或断线先查 context，确认尚未收件才用原键和原内容重试。429 遵守 Retry-After。
