@@ -9,7 +9,7 @@ description: Use the independent OpRun workspace for requirement briefs, client-
 
 ## 工作台定稿与拆解
 
-企业只要求定稿时，保留工作区回执。宿主已选择本地拆解模式，或用户明确要求由客户端 Agent 拆解时，按[客户端工序拆解工作规则](references/local-decomposition.md)读取企业定稿，在本地生成任务和建议包，预检并经用户确认后提交。用户只要草案或离线演练时，交付本地结果即可。
+发单助手用 `oprun_workspace_prepare_specification` 保存十章原文和第九章索引，按 `specification_url` 展示。用户在原版预览点击整版定稿后查询 `oprun_workspace_specification_status`；用户在聊天明确确认整版并亲自提供本版八位码时才调用 `oprun_workspace_confirm_specification`。状态 confirmed 且四字段匹配才报已定稿。只要求定稿时到此结束。宿主已选择本地拆解模式，或用户明确要求由客户端 Agent 拆解时，按[客户端工序拆解工作规则](references/local-decomposition.md)读取企业定稿，在本地生成任务和建议包，预检并经用户确认后提交。本地 A 收件后用返回的 graph_url 提供「工序图」链接，用户点选或明确要求时在助手右栏查看同一提交，读图失败只重读。普通生成的网页链接规则仅适用于普通生成。用户只要草案或离线演练时，交付本地结果即可。
 
 普通生成模式的十章定稿沿用服务端流程。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。
 
