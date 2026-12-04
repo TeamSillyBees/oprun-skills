@@ -1,6 +1,6 @@
 ---
 name: oprun-project-planning
-description: Use the independent OpRun project workspace for requirement briefs, confirmed scopes, fixed-price invitations, OPC acceptance, enterprise signing, historical negotiation, versioned delivery, and evidence-based quality and acceptance.
+description: Use the independent OpRun workspace for requirement briefs, client-side task decomposition of confirmed specifications, fixed-price invitations, OPC acceptance, enterprise signing, historical negotiation, versioned delivery, and evidence-based quality and acceptance.
 ---
 
 # OpRun 新项目
@@ -9,7 +9,9 @@ description: Use the independent OpRun project workspace for requirement briefs,
 
 ## 工作台定稿与拆解
 
-当前企业发单工作台的十章定稿走普通生成。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。只定稿时保留工作区回执。
+企业只要求定稿时，保留工作区回执。宿主已选择本地拆解模式，或用户明确要求由客户端 Agent 拆解时，按[客户端工序拆解工作规则](references/local-decomposition.md)读取企业定稿，在本地生成任务和建议包，预检并经用户确认后提交。用户只要草案或离线演练时，交付本地结果即可。
+
+普通生成模式的十章定稿沿用服务端流程。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。
 
 needs_input 时，一次列出全部 plan.questions，按各题的 default_assumption_id 从 plan.assumptions 取出默认假设一并展示。企业作答的写入答复，企业明确跳过的写入该题默认假设，默认假设没有具体做法或企业未表态的保持待确认。更新完整说明书并待企业确认新版，宿主登记后再拆解。同一版重复生成只会取回原结果。
 
