@@ -2,6 +2,8 @@
 
 从企业确认的说明书出发，交出一组可派工、可交接、可验收的任务。客户端负责拆解、估算工时和建议组包。服务端收件后，按回执的 `workflow_version` 提供对应的业务动作，见下文「预检、确认与回执」。
 
+在 OpRun 发单助手内，由当前客户端 Agent 按随发单 Skill 提供的本地阶段指令生成、预检及选稿。定稿成果编号、全部使用方、原文中的建议验法都须带到相应环节。这个入口仅收本地结果，普通生成或送审工具不能作为回退路径。
+
 ## 取同一版定稿
 
 使用企业已授权的独立 MCP 连接，在工具清单核对下文的 context、validate 和 submit 三个工具。发单助手在展示前用 oprun_workspace_prepare_specification 固化完整原文、第九章索引和版号，使用 specification_url 展示。原预览点击整版定稿后只读 specification_status；聊天确认整版且用户亲自提供本版八位码时调用 confirm_specification（完整工具名均加 oprun_workspace_）。只在 confirmed 回执匹配该稿后继续。已由可信宿主登记的旧本地定稿可直接读取。
@@ -35,7 +37,7 @@
 ## 预检、确认与回执
 
 - 提交前用定稿逐项核对成果覆盖、原文验收、并行分支和跨包交接。随后调用 `oprun_workspace_validate_decomposition` 预检完整内容；`valid: false` 时按 `problems[]` 修正再验。有离线接入包时，可用 `node check.mjs <提交样例.json> <配对定稿.json>` 先验格式和业务约束。
-- 预检通过后向用户展示每个包交什么、谁等谁、主要估算和未确认前提。取得对这版结果的提交同意，再保存完整请求与本次唯一提交键，调用 `oprun_workspace_submit_decomposition`。请求键 8–100 位，只用 ASCII 字母、数字及 `_.:-`。紧凑 JSON-RPC 总请求上限为 128 KiB，超限时精简重复叙述再预检，整个项目一次提交。
+- 预检通过后向用户展示每个包交什么、谁等谁、主要估算和未确认前提。A 工作区以回执 packaging.packages 展示实际承接包、task_ids 和金额（amount_fen、total_fen 的单位为分），另列定稿工序数与本地任务数，按 quote_digest 留存该次报价。出现并包、拆包时向企业转述 adjustments 中相应原因。旧服务没有 packaging 时明确标为本地建议包，实际包和价以提交后的同版工序图为准。取得对这版结果的提交同意，再保存完整请求与本次唯一提交键，调用 `oprun_workspace_submit_decomposition`。请求键 8–100 位，只用 ASCII 字母、数字及 `_.:-`。紧凑 JSON-RPC 总请求上限为 128 KiB，超限时精简重复叙述再预检，整个项目一次提交。
 - `accepted: true` 表示收件成功。保存 `workspace_id`、`submission_id`、`result_hash` 和 `web_url`，有 `project_id` 时一并保存。链接由宿主保管，按实际工作流交付。
   - `local_a_v1`（引擎 A）：用户看到「拆解已提交」和「查看工序图」。正文中「工序图」链接指向本次提交或同版 context 返回的 graph_url，明确要看图或点选时在当前助手右栏展示一次。该只读资源按 workspace_id 和 run_id=submission_id 核对成功 run 与冻结的定稿修订和摘要。缺图时保留收件状态并只重读；本地发单流程不展示工作区页、通用 web_url 或内部编号，不响应该读操作的 auto_open。核价和发布另按企业明确意图办理。发布前，context 中的 `submission.stage` 为 `awaiting_publish`，此时没有项目编号。发布后可从 context 读取 `published` 阶段和 `project_id`。
   - `engine_b_local_v1`（引擎 B）：企业在报价页选包、确认报价范围后进入人员匹配。
