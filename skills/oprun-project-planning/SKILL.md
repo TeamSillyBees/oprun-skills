@@ -9,9 +9,9 @@ description: Use the independent OpRun workspace for requirement briefs, client-
 
 ## 工作台定稿与拆解
 
-发单助手用 `oprun_workspace_prepare_specification` 保存十章原文和第九章索引，按 `specification_url` 展示。用户在原版预览点击整版定稿后查询 `oprun_workspace_specification_status`；用户在聊天明确确认整版并亲自提供本版八位码时才调用 `oprun_workspace_confirm_specification`。状态 confirmed 且四字段匹配才报已定稿。只要求定稿时到此结束。宿主已选择本地拆解模式，或用户明确要求由客户端 Agent 拆解时，按[客户端工序拆解工作规则](references/local-decomposition.md)读取企业定稿，在本地生成任务和建议包，预检并经用户确认后提交。本地 A 收件后用返回的 graph_url 提供「工序图」链接，用户点选或明确要求时在助手右栏查看同一提交，读图失败只重读。普通生成的网页链接规则仅适用于普通生成。用户只要草案或离线演练时，交付本地结果即可。
+发单助手用 `oprun_workspace_prepare_specification` 保存十章原文和第九章索引，按 `specification_url` 展示。用户在原版预览点击整版定稿后查询 `oprun_workspace_specification_status`；用户在聊天明确确认整版并亲自提供本版八位码时才调用 `oprun_workspace_confirm_specification`。状态 confirmed 且四字段匹配才报已定稿。只要求定稿时到此结束。在 OpRun 发单助手里始终由本机 Agent 拆解。若同时安装 oprun-publisher-workbench，定稿、阶段生成、离线脚本及同版工序图以该 Skill 为准。其它宿主显式选择本地拆解时也按[客户端工序拆解工作规则](references/local-decomposition.md)读取企业定稿，在本地生成任务和建议包，预检并经用户确认后提交。本地 A 收件后用返回的 graph_url 提供「工序图」链接，用户点选或明确要求时在助手右栏查看同一提交，读图失败只重读。普通生成的网页链接规则仅适用于普通生成。用户只要草案或离线演练时，交付本地结果即可。
 
-普通生成模式的十章定稿沿用服务端流程。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。
+以下普通生成、送审和六章初稿仅供其它明确启用服务端规划的宿主。发单助手遇到普通工作区、超时或资料缺失时保留原稿，禁止转调生成、云端评审或拆解 jobs。其它宿主的普通生成模式沿用服务端流程。企业确认整版，宿主登记后，按其拆解意图调用 `oprun_workspace_generate`，用 `oprun_workspace_run_status` 和 `oprun_workspace_read` 取同一 run 的结果。
 
 needs_input 时，一次列出全部 plan.questions，按各题的 default_assumption_id 从 plan.assumptions 取出默认假设一并展示。企业作答的写入答复，企业明确跳过的写入该题默认假设，默认假设没有具体做法或企业未表态的保持待确认。更新完整说明书并待企业确认新版，宿主登记后再拆解。同一版重复生成只会取回原结果。
 
