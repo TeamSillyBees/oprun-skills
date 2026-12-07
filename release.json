@@ -1,9 +1,9 @@
 {
-  "version": "2.22.0",
+  "version": "2.23.0",
   "repository": "TeamSillyBees/oprun-skills",
   "skill": "oprun-project-planning",
   "grant_version": 3,
-  "mcp_revision": "a1cf071445cdb800f0dd2f0c27d14b97c14bc73b",
+  "mcp_revision": "948d94cad0a6cb9c71d81497aad8d08935a14aab",
   "source_repository": "TeamSillyBees/oprun-mcp",
   "source_merge_status": "merged"
 }
