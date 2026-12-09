@@ -6,7 +6,7 @@
 
 ## 取同一版定稿
 
-使用企业已授权的独立 MCP 连接，在工具清单核对下文的 context、validate 和 submit 三个工具。发单助手在展示前用 oprun_workspace_prepare_specification 固化完整原文、第九章索引和版号，使用 specification_url 展示。原预览点击整版定稿后只读 specification_status；聊天确认整版且用户亲自提供本版八位码时调用 confirm_specification（完整工具名均加 oprun_workspace_）。只在 confirmed 回执匹配该稿后继续。已由可信宿主登记的旧本地定稿可直接读取。
+使用企业已授权的独立 MCP 连接，在工具清单核对下文的 context、validate 和 submit 三个工具。发单助手在展示前用 oprun_workspace_prepare_specification 固化完整原文、第九章索引和版号，使用 specification_url 展示。原预览点击整版定稿后只读 specification_status；聊天确认整版后由可信宿主登记该消息，再查询 specification_status（完整工具名均加 oprun_workspace_）。只在 confirmed 回执匹配该稿后继续。已由可信宿主登记的旧本地定稿可直接读取。
 
 调用 `oprun_workspace_decomposition_context`，传 `workspace_id` 和 `contract_version: "oprun.local-decomposition.v2"`。记录同一次回执的版本、修订号、正文摘要、`body` 和 `business_steps`。若 `submission` 已有记录，先核对原收件并恢复其阶段。A 流程按下文打开该次工序图。缺工具、工作区模式不符或尚未定稿时，说明实际缺哪一步。用户给了说明书但暂无连接时，仍可按下列规则出本地草案，工作区标识和回执只取真实返回值。
 
