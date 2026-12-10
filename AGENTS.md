@@ -4,9 +4,9 @@
 
 ## 改什么、在哪里改
 
-- `skills/` 是 oprun-v2 里 `mcp/skills/oprun-project-planning` 的校验副本，不在这里改。Skill 正文要改，就在 oprun-v2 里按它的流程改、合入它的 `main`，再由维护者用 `tools/sync.py --source <oprun-v2 的检出>` 同步过来。手改的内容会被下一次同步覆盖，`--check` 也会报错。
+- `skills/` 是 oprun-v2 里 `mcp/skills/oprun-project-planning` 的校验副本，不在这里改。Skill 正文要改，就在 oprun-v2 里按它的流程改、合入它的 `main`，再用 `tools/sync.py --source <oprun-v2 的检出>` 同步过来。手改的内容会被下一次同步覆盖，`--check` 也会报错。
 - 这里可以改的：安装器和命令行工具（`cli/`、`tools/install.py`），同步、打包和上传工具（`tools/` 下其余脚本），测试（`tests/`），`INSTALL.md`、`README.md`、`mcp.json`。
-- 只由维护者改：`.github/workflows/`、`release.json`、`package.json` 的版本号、`.gitattributes`。它们决定发布什么、以谁的身份发到 npm。
+- 发布配置包括 `.github/workflows/`、`release.json`、`package.json` 的版本号和 `.gitattributes`。修改这些文件按下方 PR 流程提交并审查。
 
 ## 提交改动
 
@@ -25,6 +25,6 @@
 
 ## 发布
 
-- 只有维护者发布。维护者是 `psyistj` 和 `y08063806159-web`，和 oprun-v2 的负责人相同。
-- 其他人和他们的 Agent 不创建 `v*` 标签，不创建或发布 GitHub Release，不运行 `npm publish`。Release 一旦发布，`.github/workflows/publish-npm.yml` 就会把包发到公开的 npm 上。
+- 发布任务使用执行者已有的仓库、GitHub Release 和 npm 权限，人员不设用户名单。
+- 正式发布 GitHub Release 会触发 `.github/workflows/publish-npm.yml` 向公开 npm 发布。按发布流程核对标签、提交和资产后再发布。
 - 发布步骤见 `README.md` 的“维护发布”和“npm 发布”两节。
