@@ -40,7 +40,7 @@ MCP 来源待合入时，用 `tools/sync.py --source ../oprun-v2 --ref <完整�
 
 Skill 的唯一维护源在 [oprun-v2](https://github.com/shujunkeji/oprun-v2) 的 `mcp/skills/`。
 
-## npm 发布
+## 为 GitHub Release 构建 npm 格式的附件
 
 npm 与 ZIP 使用相同的 `release.json` 版本、固定来源和逐文件摘要。先运行 `node --test tests/*.test.mjs`，再提交推送。构建器拒绝未提交内容、版本错配、覆盖旧制品和安装时自动执行的脚本。
 
@@ -52,8 +52,6 @@ npm pack --ignore-scripts
 
 正式 ZIP 和 npm 包来自同一提交。用 `python3 tools/package.py --output-dir dist/v<版本> --npm-tarball dist/npm-v<版本>/oprun-skills-<版本>.tgz` 生成联合 Release，把 npm 包作为 `oprun-skills.tgz` 纳入清单。上传到草稿后下载校验，再把已合入 `main` 的提交发布为稳定版 GitHub Release。
 
-正式 Release 发布时，工作流校验标签、来源提交、资产摘要和 ZIP 内容，随后用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 将同一份 `oprun-skills.tgz` 发布到 `latest`。工作流重新从 npm 下载并比较包字节，重复运行会检查已发布版本。发布失败时，修复原因后重跑原工作流。GitHub Release 附件仍可直接安装。
-
-首次启用时，npm 包维护者在 `oprun-skills` 的 Settings → Trusted publishing 选择 GitHub Actions，填写组织 `shujunkeji`、仓库 `oprun-skills`、工作流文件名 `publish-npm.yml`。环境名留空，启用直接执行 `npm publish`。在下一版就绪后绑定，npm 要求两天内首次发布成功。
+新版本从 GitHub Release 下载。npm registry 上已发布的版本仍可安装。
 
 CLI 没有运行时依赖及安装钩子；`install` / `update` 仅在显式调用时写 Skill 目录。`doctor` 不读取 OAuth 凭据，不查询业务项目。手动更新可运行 `npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update`。原 Python 安装器继续提供；两者兼容同一安装记录。
