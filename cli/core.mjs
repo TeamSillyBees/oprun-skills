@@ -5,7 +5,7 @@ import {createHash, randomUUID} from 'node:crypto';
 export const SKILL = 'oprun-project-planning';
 export const STATE = '.oprun-install.json';
 export const SERVER = 'oprun-new';
-const REPO = 'TeamSillyBees/oprun-skills';
+const REPO = 'shujunkeji/oprun-skills';
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const fail = message => { throw new Error(message); };
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -56,7 +56,7 @@ export function loadBundle(root) {
   const manifest = json(path.join(root, 'bundle.json'));
   const release = json(path.join(root, 'release.json'));
   const pkg = json(path.join(root, 'package.json'));
-  if (manifest.repository !== REPO || manifest.skill !== SKILL || manifest.version !== release.version || manifest.version !== pkg.version || manifest.mcp_revision !== release.mcp_revision || !/^[a-f0-9]{40}$/.test(manifest.revision) || !/^[a-f0-9]{40}$/.test(manifest.mcp_revision)) fail('Package identity mismatch');
+  if (![REPO, 'TeamSillyBees/oprun-skills'].includes(manifest.repository) || manifest.skill !== SKILL || manifest.version !== release.version || manifest.version !== pkg.version || manifest.mcp_revision !== release.mcp_revision || !/^[a-f0-9]{40}$/.test(manifest.revision) || !/^[a-f0-9]{40}$/.test(manifest.mcp_revision)) fail('Package identity mismatch');
   if (manifest.source_merge_status !== release.source_merge_status ||
       !['merged', 'pending'].includes(manifest.source_merge_status)) fail('MCP source status mismatch');
   version(manifest.version);

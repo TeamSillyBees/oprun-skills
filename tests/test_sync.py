@@ -106,12 +106,12 @@ class SkillSyncTest(unittest.TestCase):
         # The frozen repository must not be copied from again: its Skill no longer receives changes.
         with self.assertRaises(SystemExit) as refused:
             self.run_sync(source=former)
-        self.assertIn("TeamSillyBees/oprun-v2", str(refused.exception))
+        self.assertIn("shujunkeji/oprun-v2", str(refused.exception))
         self.assertEqual(json.loads((self.dist / "release.json").read_text(encoding="utf-8"))["mcp_revision"], recorded)
         # The former flag name leads to the same answer rather than to an argument error.
         with self.assertRaises(SystemExit) as renamed:
             self.run_sync(source=former, flag="--oprun-mcp")
-        self.assertIn("TeamSillyBees/oprun-v2", str(renamed.exception))
+        self.assertIn("shujunkeji/oprun-v2", str(renamed.exception))
         self.run_sync(flag="--oprun-mcp")
 
     def test_former_path_is_only_used_when_the_commit_has_nothing_at_the_new_one(self):

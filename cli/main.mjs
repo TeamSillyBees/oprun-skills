@@ -45,7 +45,7 @@ try {
       } else {
         result.connection = profile(bundle, host, values.readonly, endpoint, issuer);
         const zip = bundle.manifest.source_merge_status === 'pending' ? {} :
-          {zip: `https://github.com/TeamSillyBees/oprun-skills/releases/download/v${bundle.manifest.version}/${SKILL}.zip`};
+          {zip: `https://github.com/shujunkeji/oprun-skills/releases/download/v${bundle.manifest.version}/${SKILL}.zip`};
         result.installation = target ? install(bundle, target, command === 'update') : {status: 'awaiting_host_import', ...zip, next: '使用同版本 ZIP 导入，或提供宿主公开支持的 --target 目录。'};
       }
       console.log(JSON.stringify(result, null, 2));
