@@ -25,6 +25,6 @@
 
 ## 发布
 
-- 发布任务使用执行者已有的仓库、GitHub Release 和 npm 权限，人员不设用户名单。
-- 正式发布 GitHub Release 会触发 `.github/workflows/publish-npm.yml` 向公开 npm 发布。按发布流程核对标签、提交和资产后再发布。
-- 发布步骤见 `README.md` 的“维护发布”和“npm 发布”两节。
+- 发布任务使用执行者已有的仓库和 GitHub Release 权限，人员不设用户名单。
+- 按发布流程核对标签、提交和资产，再发布 GitHub Release。
+- 发布步骤见 `README.md` 的“维护发布”和“为 GitHub Release 构建 npm 格式的附件”两节。
