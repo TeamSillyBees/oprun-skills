@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import quote
 
-REPO = 'TeamSillyBees/oprun-skills'
+REPO = 'shujunkeji/oprun-skills'
 
 
 def content_type(name):
@@ -25,7 +25,7 @@ def content_type(name):
 def verify(directory, tag):
     directory = Path(directory)
     manifest = json.loads((directory / 'manifest.json').read_text())
-    if manifest['repository'] != REPO or manifest['tag'] != tag:
+    if manifest['repository'] not in (REPO, 'TeamSillyBees/oprun-skills') or manifest['tag'] != tag:
         raise ValueError('Wrong release identity')
     checks = dict(line.split('  ', 1)[::-1] for line in (directory/'SHA256SUMS').read_text().splitlines())
     if set(checks) != {p.name for p in directory.iterdir()} - {'SHA256SUMS'}:

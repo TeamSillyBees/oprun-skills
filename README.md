@@ -4,7 +4,7 @@
 
 把这句话发给你的 Agent：
 
-> 请按 https://github.com/TeamSillyBees/oprun-skills/blob/main/INSTALL.md 安装或升级 OpRun 新项目 Skill，并按指引配置和检查 oprun-new。
+> 请按 https://github.com/shujunkeji/oprun-skills/blob/main/INSTALL.md 安装或升级 OpRun 新项目 Skill，并按指引配置和检查 oprun-new。
 
 支持写入 Skill 目录且运行 Node.js 22+ 的宿主可使用 npm/npx。Qveris、WorkBuddy 使用原生 ZIP 导入。从 1.5.0 升级后，在新会话选择 `oprun-new` 并重新授权。安装器会校验制品并为受管更新保存备份。正式环境的 MCP 地址为 `https://v2.agi.yifx.vip/mcp`，OAuth issuer 为 `https://v2.agi.yifx.vip/mcp-oauth`。
 
@@ -38,7 +38,7 @@ MCP 来源待合入时，用 `tools/sync.py --source ../oprun-v2 --ref <完整�
 
 输出可复现的 ZIP、安装指南、安装工具 `install.py`、通用及各宿主 MCP 配置（Skill 中的 `assets/qveris-mcp.json`）、`manifest.json` 与 `SHA256SUMS`。ZIP 即同步来的完整 Skill 目录；清单的 `skill_files` 列出每个成员的校验值，`mcp_revision` 是 Skill 来源提交，不代表线上当前版本。为新版本使用新的输出目录和版本标签；源码更新与 Release 发布分开执行，不覆盖旧资产。
 
-Skill 的唯一维护源在 [oprun-v2](https://github.com/TeamSillyBees/oprun-v2) 的 `mcp/skills/`。
+Skill 的唯一维护源在 [oprun-v2](https://github.com/shujunkeji/oprun-v2) 的 `mcp/skills/`。
 
 ## npm 发布
 
@@ -54,6 +54,6 @@ npm pack --ignore-scripts
 
 正式 Release 发布时，工作流校验标签、来源提交、资产摘要和 ZIP 内容，随后用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 将同一份 `oprun-skills.tgz` 发布到 `latest`。工作流重新从 npm 下载并比较包字节，重复运行会检查已发布版本。发布失败时，修复原因后重跑原工作流。GitHub Release 附件仍可直接安装。
 
-首次启用时，npm 包维护者在 `oprun-skills` 的 Settings → Trusted publishing 选择 GitHub Actions，填写组织 `TeamSillyBees`、仓库 `oprun-skills`、工作流文件名 `publish-npm.yml`。环境名留空，启用直接执行 `npm publish`。在下一版就绪后绑定，npm 要求两天内首次发布成功。
+首次启用时，npm 包维护者在 `oprun-skills` 的 Settings → Trusted publishing 选择 GitHub Actions，填写组织 `shujunkeji`、仓库 `oprun-skills`、工作流文件名 `publish-npm.yml`。环境名留空，启用直接执行 `npm publish`。在下一版就绪后绑定，npm 要求两天内首次发布成功。
 
-CLI 没有运行时依赖及安装钩子；`install` / `update` 仅在显式调用时写 Skill 目录。`doctor` 不读取 OAuth 凭据，不查询业务项目。手动更新可运行 `npx https://github.com/TeamSillyBees/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update`。原 Python 安装器继续提供；两者兼容同一安装记录。
+CLI 没有运行时依赖及安装钩子；`install` / `update` 仅在显式调用时写 Skill 目录。`doctor` 不读取 OAuth 凭据，不查询业务项目。手动更新可运行 `npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update`。原 Python 安装器继续提供；两者兼容同一安装记录。

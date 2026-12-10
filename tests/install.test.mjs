@@ -15,7 +15,7 @@ function fixture(t, version = '1.4.0') {
   const skillRoot = path.join(root, 'skills', SKILL);
   fs.cpSync(path.join(ROOT, 'skills', SKILL), skillRoot, {recursive: true});
   fs.cpSync(path.join(ROOT, 'cli'), path.join(root, 'cli'), {recursive: true});
-  const manifest = {repository: 'TeamSillyBees/oprun-skills', skill: SKILL, version, revision: 'a'.repeat(40), mcp_revision: 'b'.repeat(40), source_merge_status: 'merged', skill_files: treeHashes(skillRoot, false)};
+  const manifest = {repository: 'shujunkeji/oprun-skills', skill: SKILL, version, revision: 'a'.repeat(40), mcp_revision: 'b'.repeat(40), source_merge_status: 'merged', skill_files: treeHashes(skillRoot, false)};
   fs.writeFileSync(path.join(root, 'bundle.json'), JSON.stringify(manifest));
   fs.writeFileSync(path.join(root, 'release.json'), JSON.stringify(manifest));
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json')));
@@ -33,6 +33,9 @@ function newContent(bundle) {
 }
 test('bundled Skill validates every file and rejects tamper, extras and identity drift', t => {
   const b = fixture(t); assert.deepEqual(loadBundle(b.root).manifest, b.manifest);
+  b.manifest.repository = 'TeamSillyBees/oprun-skills';
+  fs.writeFileSync(path.join(b.root, 'bundle.json'), JSON.stringify(b.manifest));
+  assert.equal(loadBundle(b.root).manifest.repository, b.manifest.repository);
   fs.writeFileSync(path.join(b.skillRoot, 'extra.txt'), 'extra');
   assert.throws(() => loadBundle(b.root), /checksum/);
   fs.unlinkSync(path.join(b.skillRoot, 'extra.txt'));

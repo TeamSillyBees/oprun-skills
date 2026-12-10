@@ -18,11 +18,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TeamSillyBees/oprun-skills.git"
+    "url": "git+https://github.com/shujunkeji/oprun-skills.git"
   },
-  "homepage": "https://github.com/TeamSillyBees/oprun-skills#readme",
+  "homepage": "https://github.com/shujunkeji/oprun-skills#readme",
   "bugs": {
-    "url": "https://github.com/TeamSillyBees/oprun-skills/issues"
+    "url": "https://github.com/shujunkeji/oprun-skills/issues"
   },
   "license": "UNLICENSED",
   "publishConfig": {

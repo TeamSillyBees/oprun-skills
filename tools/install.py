@@ -14,7 +14,7 @@ import urllib.request
 from urllib.parse import urlsplit
 import zipfile
 
-REPO = 'TeamSillyBees/oprun-skills'
+REPO = 'shujunkeji/oprun-skills'
 SKILL = 'oprun-project-planning'
 SERVER = 'oprun-new'
 LIMIT = 16 * 1024 * 1024
@@ -47,7 +47,7 @@ def release_bundle(tag='latest'):
     if digest(raw) != checks.get('manifest.json'):
         raise ValueError('发布清单校验失败')
     manifest = json.loads(raw)
-    if manifest['repository'] != REPO or manifest['skill'] != SKILL or manifest['tag'] != tag or tag != 'v' + manifest['version']:
+    if manifest['repository'] not in (REPO, 'TeamSillyBees/oprun-skills') or manifest['skill'] != SKILL or manifest['tag'] != tag or tag != 'v' + manifest['version']:
         raise ValueError('发布来源或版本不一致')
     bundle = fetch(base + SKILL + '.zip')
     expected = manifest['files'][SKILL + '.zip']

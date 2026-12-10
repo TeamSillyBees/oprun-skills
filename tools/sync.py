@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Distribute the reviewed Skill from a fixed commit of the repository that owns it.
 
-The Skill source lives in TeamSillyBees/oprun-v2 under mcp/skills/; this repository is a verified mirror.
+The Skill source lives in shujunkeji/oprun-v2 under mcp/skills/; this repository is a verified mirror.
 Releases 1.2.0 to 2.6.3 were cut from TeamSillyBees/oprun-mcp. That repository was merged into oprun-v2 with
 its history, so the commits those releases record exist in oprun-v2 as well, with the Skill at its old path.
 """
@@ -14,7 +14,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 # Where a maintainer gets the Skill from today.
-SOURCE_REPOSITORY = "TeamSillyBees/oprun-v2"
+SOURCE_REPOSITORY = "shujunkeji/oprun-v2"
 SOURCE_DIR = "mcp/skills/oprun-project-planning"
 # Where the Skill sat in oprun-mcp before the merge. Only --check reads it, for releases recorded back then.
 FORMER_SOURCE_DIR = "skills/oprun-project-planning"

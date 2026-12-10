@@ -17,7 +17,7 @@
 
 ## ZIP 安装与更新
 
-1. 从[最新稳定发行页](https://github.com/TeamSillyBees/oprun-skills/releases/latest)取得 `oprun-project-planning.zip` 和同版校验清单。命令宿主可使用该页的 `oprun-skills.tgz`。
+1. 从[最新稳定发行页](https://github.com/shujunkeji/oprun-skills/releases/latest)取得 `oprun-project-planning.zip` 和同版校验清单。命令宿主可使用该页的 `oprun-skills.tgz`。
 2. 根据已知客户端，只给一条具体导入路径。Qveris 已核验路径为“添加技能 → 上传 ZIP”，选择文件后“导入技能”，再在对话中选择 `oprun-project-planning`；在“本对话已启用”中启用 `oprun-new`。WorkBuddy 使用其当前页面的 Skill 安装/导入入口；若无法看到该入口或没有可靠文档，只询问入口位置，不编造按钮名称。能安全下载到获准目录时可代为下载；不能下载时让用户点击链接。不擅自打开或操作用户窗口。
 3. 更新使用客户端的原生更新或替换方式。保留既有 MCP 连接、配置、授权、会话及用户自定义内容，不先卸载旧 Skill，不反复导入同名副本。若客户端只能重复新增，先说明这一限制；有本地改动时先导出或备份并核对，不能直接覆盖。可靠核对到 Skill 文件完全一致时，无需重复导入。
 4. 宿主不能自动导入时，简短提示“请下载并导入 ZIP，完成后告知结果”，状态为“等待导入确认”。客户端显示导入成功或用户确认后，再检查 Skill 是否在当前会话启用；仅下载完成不能报告已安装。不能读取已安装版本时明确“已导入，版本待客户端核实”。
@@ -29,9 +29,9 @@
 ```sh
 OPRUN_NEW_MCP_URL=https://v2.agi.yifx.vip/mcp
 OPRUN_NEW_OAUTH_ISSUER=https://v2.agi.yifx.vip/mcp-oauth
-npx https://github.com/TeamSillyBees/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz install --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
-npx https://github.com/TeamSillyBees/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
-npx https://github.com/TeamSillyBees/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz doctor --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
+npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz install --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
+npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
+npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz doctor --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
 ```
 
 按当前宿主填写 `OPRUN_HOST`，可用值为 codex、claude、qveris、workbuddy、generic。如果使用自建环境，将两个地址变量一起改为目标部署公布的值。只有项目标记唯一时可省略 `--host` 自动识别；多个标记不猜测。默认项目范围：Codex 为 `.agents/skills/oprun-project-planning`，Claude Code 为 `.claude/skills/oprun-project-planning`。全局安装仅在用户要求时使用已公开的目录。
@@ -40,7 +40,7 @@ npx https://github.com/TeamSillyBees/oprun-skills/releases/download/v2.26.0/opru
 
 本次安装、更新、检查和下载使用同一个已发布的新版本。npm 和 GitHub 发布不同步时，分别说明可用版本。
 
-npm 注册表不可用时，可使用同版本 GitHub 包：`npx https://github.com/TeamSillyBees/oprun-skills/releases/download/v<版本>/oprun-skills.tgz install --host <宿主>`；更新改用 `update`。没有命令能力时不展示这个备用命令，直接走 ZIP。
+npm 注册表不可用时，可使用同版本 GitHub 包：`npx https://github.com/shujunkeji/oprun-skills/releases/download/v<版本>/oprun-skills.tgz install --host <宿主>`；更新改用 `update`。没有命令能力时不展示这个备用命令，直接走 ZIP。
 
 已有 Python 安装方式继续保留：从同一固定 Release 下载并校验 `install.py`、`manifest.json`、`SHA256SUMS`，用 Python 3.9+ 执行 `python3 install.py install|update|check`。不要使用 curl 管道直接运行下载脚本。
 
