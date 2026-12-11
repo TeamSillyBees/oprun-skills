@@ -8,7 +8,7 @@
 
 支持写入 Skill 目录且运行 Node.js 22+ 的宿主可使用 npm/npx。Qveris、WorkBuddy 使用原生 ZIP 导入。从 1.5.0 升级后，在新会话选择 `oprun-new` 并重新授权。安装器会校验制品并为受管更新保存备份。正式环境的 MCP 地址为 `https://v2.agi.yifx.vip/mcp`，OAuth issuer 为 `https://v2.agi.yifx.vip/mcp-oauth`。
 
-2.26.0 更新了工序候选与发邀规则。相关项目经历可作为候选依据，支持复用同版历史核证，也可以按需发起逐项核证。安装与升级步骤见[安装指引](INSTALL.md)。
+2.26.1 将分发清单的来源仓库更新为 `shujunkeji/oprun-v2`。已安装 2.26.0 的用户可以继续使用现有 Skill。安装与升级步骤见[安装指引](INSTALL.md)。
 
 ## 维护发布
 
@@ -16,7 +16,7 @@ Skill 内容的唯一来源是 oprun-v2 仓库的 `mcp/skills/oprun-project-plan
 
 1.2.0 到 2.6.3 的版本来自 oprun-mcp。那个仓库已经带着完整历史并入 oprun-v2，不再接收改动，所以不要再从它同步：脚本会拒绝。这些版本在 `release.json` 里记录的来源提交在 oprun-v2 里同样存在，`--check` 照常能核对。
 
-`release.json` 里的 `source_repository` 仍然是 `TeamSillyBees/oprun-mcp`。它是写进已发布清单的标识，MCP 服务器的清单和 INSTALL.md 用的也是这个值。要改的话三处一起改，作为一次专门的发布来做，不要顺手改。
+同步后，`release.json` 的 `source_repository` 记录 `shujunkeji/oprun-v2`，打包时会写入 ZIP 发布清单与 npm 包清单。已发布的旧清单保留 `TeamSillyBees/oprun-mcp`，仍可按原版本安装。
 
 1. 在 oprun-v2 本地克隆中拉取最新 `main`，然后在本仓库运行（默认 `origin/main`，拒绝未合入 main 的提交）：
 
@@ -54,4 +54,4 @@ npm pack --ignore-scripts
 
 新版本从 GitHub Release 下载。npm registry 上已发布的版本仍可安装。
 
-CLI 没有运行时依赖及安装钩子；`install` / `update` 仅在显式调用时写 Skill 目录。`doctor` 不读取 OAuth 凭据，不查询业务项目。手动更新可运行 `npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update`。原 Python 安装器继续提供；两者兼容同一安装记录。
+CLI 没有运行时依赖及安装钩子；`install` / `update` 仅在显式调用时写 Skill 目录。`doctor` 不读取 OAuth 凭据，不查询业务项目。手动更新可运行 `npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.1/oprun-skills.tgz update`。原 Python 安装器继续提供；两者兼容同一安装记录。

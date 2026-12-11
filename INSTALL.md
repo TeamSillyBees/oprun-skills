@@ -29,9 +29,9 @@
 ```sh
 OPRUN_NEW_MCP_URL=https://v2.agi.yifx.vip/mcp
 OPRUN_NEW_OAUTH_ISSUER=https://v2.agi.yifx.vip/mcp-oauth
-npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz install --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
-npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz update --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
-npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.0/oprun-skills.tgz doctor --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
+npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.1/oprun-skills.tgz install --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
+npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.1/oprun-skills.tgz update --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
+npx https://github.com/shujunkeji/oprun-skills/releases/download/v2.26.1/oprun-skills.tgz doctor --host "$OPRUN_HOST" --mcp-url "$OPRUN_NEW_MCP_URL" --oauth-issuer "$OPRUN_NEW_OAUTH_ISSUER"
 ```
 
 按当前宿主填写 `OPRUN_HOST`，可用值为 codex、claude、qveris、workbuddy、generic。如果使用自建环境，将两个地址变量一起改为目标部署公布的值。只有项目标记唯一时可省略 `--host` 自动识别；多个标记不猜测。默认项目范围：Codex 为 `.agents/skills/oprun-project-planning`，Claude Code 为 `.claude/skills/oprun-project-planning`。全局安装仅在用户要求时使用已公开的目录。
@@ -72,4 +72,4 @@ npm 更新输出 backup 路径，备份位于 Skill 扫描目录外的 `oprun-sk
 
 新项目的交付、补证、质检报告、复核与验收见[按同版履约](skills/oprun-project-planning/references/fulfillment.md)。连接暂不可用时保留当前项目、版本及请求键，恢复后查原回执。候选 Skill 的 `release.json` 标记 `pending` 时仅供本地试装；MCP 来源合入后同步实际合入的提交并核对摘要。
 
-Skill 正文唯一来源仍是 oprun-mcp 的固定提交。安装指引更新不改变服务端能力，不代替客户端真实验收。
+新清单用 `source_repository` 和 `mcp_revision` 标明 Skill 正文来自 `shujunkeji/oprun-v2` 的哪个提交。旧清单中的 `TeamSillyBees/oprun-mcp` 仍可用于安装，文件按对应清单的摘要校验。

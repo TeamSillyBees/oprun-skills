@@ -68,8 +68,7 @@ class SkillSyncTest(unittest.TestCase):
                                         "references/guide.md": b"Synthetic guide\n"})
         self.assertFalse((self.dist / "skills/oprun-project-planning/references/old.md").exists())
         release = json.loads((self.dist / "release.json").read_text(encoding="utf-8"))
-        # The published identifier keeps its value although the Skill is now read from oprun-v2; see PUBLISHED_SOURCE.
-        self.assertEqual(release, {"version": "1.0.0", "mcp_revision": self.main, "source_repository": "TeamSillyBees/oprun-mcp", "source_merge_status": "merged"})
+        self.assertEqual(release, {"version": "1.0.0", "mcp_revision": self.main, "source_repository": "shujunkeji/oprun-v2", "source_merge_status": "merged"})
         self.run_sync("--check")
 
     def test_the_paths_are_the_ones_the_real_repositories_use(self):
@@ -80,8 +79,8 @@ class SkillSyncTest(unittest.TestCase):
     def test_install_guide_names_the_published_source(self):
         # INSTALL.md is packaged and read by agents. Whoever changes the identifier has to change it there too.
         published = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))["source_repository"]
-        self.assertEqual(published, sync.PUBLISHED_SOURCE)
-        self.assertIn(published.split("/")[1], (ROOT / "INSTALL.md").read_text(encoding="utf-8"))
+        self.assertEqual(published, sync.SOURCE_REPOSITORY)
+        self.assertIn(published, (ROOT / "INSTALL.md").read_text(encoding="utf-8"))
 
     def former_repository(self, files):
         repository = self.dist.parent / "former"
