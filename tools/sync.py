@@ -19,10 +19,6 @@ SOURCE_DIR = "mcp/skills/oprun-project-planning"
 # Where the Skill sat in oprun-mcp before the merge. Only --check reads it, for releases recorded back then.
 FORMER_SOURCE_DIR = "skills/oprun-project-planning"
 TARGET_DIR = "skills/oprun-project-planning"
-# The identifier written to release.json and from there into the published manifests. It stays what it has
-# been: the MCP server's integration manifest publishes the same value (mcp/tools/generate.py in oprun-v2),
-# and INSTALL.md names it. Change it only together with those, as a deliberate release.
-PUBLISHED_SOURCE = "TeamSillyBees/oprun-mcp"
 
 
 def run(cwd, *args, binary=False):
@@ -125,7 +121,7 @@ def main():
 
     release.pop("oprun_revision", None)
     release["mcp_revision"] = commit
-    release["source_repository"] = PUBLISHED_SOURCE
+    release["source_repository"] = SOURCE_REPOSITORY
     release["source_merge_status"] = "merged" if merged.returncode == 0 else "pending"
     release_path.write_bytes((json.dumps(release, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     print(f"Synced {len(entries)} files from {SOURCE_REPOSITORY} {commit}; review the diff, then bump release.json version")
